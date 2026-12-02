@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антистресс-станция</title>
+</head>
+<body style="margin:0">
+<!-- TILDA-BLOCK-START: всё, что ниже, вставляется в блок T123 на Тильде -->
+
+<!-- Шрифты: Comfortaa для заголовков, Nunito для текста -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Цвета и общие настройки. Меняйте цвета здесь ===== */
+#antistress {
+  --mint: #c8f0e0;
+  --mint-deep: #7fd1b3;
+  --lavender: #e3d9fb;
+  --lavender-deep: #a993e6;
+  --sky: #d6ecfb;
+  --sky-deep: #8cc4ec;
+  --peach: #ffd9cf;
+  --peach-deep: #f2a08f;
+  --text: #3f4660;
+  --text-soft: #6d7590;
+  --card: #ffffffcc;
+  --shadow: 0 10px 30px rgba(120, 110, 180, 0.15);
+  --radius: 28px;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: #f7f8fd;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+#antistress *,
+#antistress *::before,
+#antistress *::after {
+  box-sizing: border-box;
+}
+#antistress h1,
+#antistress h2,
+#antistress h3 {
+  font-family: "Comfortaa", "Nunito", sans-serif;
+  margin: 0;
+  color: var(--text);
+}
+#antistress p {
+  margin: 0;
+}
+#antistress button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+#antistress a {
+  color: inherit;
+}
+
+/* Общий вид секций */
+#antistress .as-section {
+  padding: 80px 20px;
+}
+#antistress .as-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+#antistress .as-section-title {
+  font-size: clamp(26px, 4vw, 38px);
+  text-align: center;
+  margin-bottom: 12px;
+}
+#antistress .as-section-subtitle {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+#antistress .as-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+/* Общая мягкая кнопка */
+#antistress .as-button {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--lavender);
+  box-shadow: 0 6px 18px rgba(169, 147, 230, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+#antistress .as-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(169, 147, 230, 0.45);
+}
+#antistress .as-button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Появление секций при прокрутке */
+#antistress .as-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+#antistress .as-reveal.as-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== 1. Шапка (Hero) ===== */
+#antistress .as-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, var(--mint) 0%, var(--lavender) 55%, var(--sky) 100%);
+  background-size: 200% 200%;
+  animation: as-gradient-move 14s ease-in-out infinite;
+  overflow: hidden;
+}
+@keyframes as-gradient-move {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+/* Плавающие пятна на фоне */
+#antistress .as-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.55;
+  animation: as-float 12s ease-in-out infinite;
+}
+#antistress .as-blob-one {
+  width: 260px;
+  height: 260px;
+  background: var(--mint-deep);
+  top: 8%;
+  left: -60px;
+}
+#antistress .as-blob-two {
+  width: 200px;
+  height: 200px;
+  background: var(--lavender-deep);
+  bottom: 10%;
+  right: -40px;
+  animation-delay: -4s;
+}
+#antistress .as-blob-three {
+  width: 140px;
+  height: 140px;
+  background: var(--sky-deep);
+  top: 18%;
+  right: 18%;
+  animation-delay: -8s;
+}
+@keyframes as-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.1); }
+}
+#antistress .as-hero-content {
+  position: relative;
+  max-width: 760px;
+  animation: as-fade-up 1.2s ease both;
+}
+@keyframes as-fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+#antistress .as-hero-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #ffffff99;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+#antistress .as-hero h1 {
+  font-size: clamp(34px, 7vw, 64px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+#antistress .as-hero-text {
+  font-size: clamp(17px, 2.4vw, 21px);
+  color: var(--text-soft);
+  margin-bottom: 36px;
+}
+#antistress .as-hero .as-button {
+  font-size: 20px;
+  padding: 18px 42px;
+  background: #ffffff;
+}
+#antistress .as-hero-quote {
+  margin-top: 36px;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+/* ===== 2. Кнопки антистресса ===== */
+#antistress .as-toys {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+}
+#antistress .as-toy-title {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+#antistress .as-toy-hint {
+  color: var(--text-soft);
+  margin-bottom: 20px;
+}
+
+/* Пузырчатая плёнка */
+#antistress .as-bubbles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--sky);
+}
+#antistress .as-bubble {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffffff 0 14%, #eaf6ff 26%, var(--sky-deep) 100%);
+  box-shadow: inset -3px -4px 8px rgba(80, 140, 190, 0.35), 0 3px 6px rgba(80, 140, 190, 0.2);
+  transition: transform 0.15s ease;
+  padding: 0;
+}
+#antistress .as-bubble:hover {
+  transform: scale(1.07);
+}
+#antistress .as-bubble.as-popped {
+  animation: as-pop 0.3s ease forwards;
+  pointer-events: none;
+}
+@keyframes as-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(0.55); background: #cfe3f2; box-shadow: inset 2px 2px 5px rgba(80, 140, 190, 0.3); opacity: 0.6; }
+}
+#antistress .as-bubbles-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+#antistress .as-bubbles-counter {
+  font-weight: 700;
+}
+#antistress .as-button-small {
+  padding: 10px 22px;
+  font-size: 15px;
+  background: var(--mint);
+  box-shadow: 0 6px 16px rgba(127, 209, 179, 0.35);
+}
+
+/* Кнопка «Паника» */
+#antistress .as-panic-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+#antistress .as-panic-button {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  background: radial-gradient(circle at 35% 30%, #ffc2b4, var(--peach-deep));
+  box-shadow: 0 10px 0 #d98472, 0 18px 30px rgba(242, 160, 143, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  margin: 10px 0 28px;
+}
+#antistress .as-panic-button:active {
+  transform: translateY(8px);
+  box-shadow: 0 2px 0 #d98472, 0 8px 16px rgba(242, 160, 143, 0.4);
+}
+#antistress .as-panic-button.as-wobble {
+  animation: as-wobble 0.5s ease;
+}
+@keyframes as-wobble {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -6deg; }
+  75% { rotate: 6deg; }
+}
+#antistress .as-panic-answer {
+  min-height: 84px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--peach);
+  font-size: 18px;
+  font-weight: 700;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+#antistress .as-panic-answer.as-changing {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* ===== 3. Цитаты преподавателей ===== */
+#antistress .as-quotes {
+  background: linear-gradient(180deg, #f7f8fd 0%, var(--lavender) 100%);
+}
+#antistress .as-quote-card {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+#antistress .as-quote-mark {
+  font-family: "Comfortaa", sans-serif;
+  font-size: 90px;
+  line-height: 0.6;
+  color: var(--lavender-deep);
+  opacity: 0.5;
+  display: block;
+  margin-top: 20px;
+}
+#antistress .as-quote-body {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#antistress .as-quote-body.as-changing {
+  opacity: 0;
+  transform: translateY(12px);
+}
+#antistress .as-quote-text {
+  font-size: clamp(19px, 2.6vw, 24px);
+  font-weight: 600;
+  margin: 10px 0 14px;
+}
+#antistress .as-quote-author {
+  color: var(--text-soft);
+  margin-bottom: 28px;
+}
+
+/* ===== 4. Дыхательная практика ===== */
+#antistress .as-breath {
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--mint) 100%);
+  text-align: center;
+}
+#antistress .as-breath-stage {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#antistress .as-breath-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px dashed #ffffffaa;
+}
+#antistress .as-breath-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffffff, var(--mint-deep));
+  box-shadow: 0 0 60px rgba(127, 209, 179, 0.7);
+  transform: scale(0.45);
+  /* Длительность совпадает с BREATH_PHASE_SECONDS в скрипте */
+  transition: transform 4s ease-in-out;
+}
+#antistress .as-breath-circle.as-inhale {
+  transform: scale(1);
+}
+#antistress .as-breath-label {
+  position: absolute;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  pointer-events: none;
+}
+#antistress .as-breath-count {
+  display: block;
+  font-size: 18px;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+/* ===== 5. Помощь рядом ===== */
+#antistress .as-help-card {
+  max-width: 820px;
+  margin: 0 auto;
+  border: 2px solid var(--sky-deep);
+  background: #ffffff;
+}
+#antistress .as-help-card h2 {
+  font-size: clamp(24px, 3.4vw, 32px);
+  margin-bottom: 10px;
+}
+#antistress .as-help-intro {
+  color: var(--text-soft);
+  margin-bottom: 24px;
+}
+#antistress .as-help-list {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#antistress .as-help-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--sky);
+}
+#antistress .as-help-name {
+  font-weight: 700;
+}
+#antistress .as-help-note {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+#antistress .as-help-phone {
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: background 0.25s ease;
+}
+#antistress .as-help-phone:hover {
+  background: var(--mint);
+}
+
+/* ===== 6. Подвал ===== */
+#antistress .as-footer {
+  padding: 50px 20px 60px;
+  text-align: center;
+  background: var(--mint);
+}
+#antistress .as-footer-note {
+  margin-top: 20px;
+  color: var(--text-soft);
+}
+#antistress .as-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 120px);
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--text);
+  color: #ffffff;
+  font-weight: 700;
+  transition: transform 0.4s ease;
+  z-index: 1000;
+}
+#antistress .as-toast.as-visible {
+  transform: translate(-50%, 0);
+}
+
+/* ===== Телефон и планшет ===== */
+@media (max-width: 800px) {
+  #antistress .as-section {
+    padding: 60px 16px;
+  }
+  #antistress .as-toys {
+    grid-template-columns: 1fr;
+  }
+  #antistress .as-card {
+    padding: 22px;
+  }
+  #antistress .as-bubbles {
+    gap: 8px;
+    padding: 12px;
+  }
+  #antistress .as-help-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #antistress .as-breath-stage,
+  #antistress .as-breath-circle {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+/* Если в системе включено «уменьшить движение» — убираем лишние анимации */
+@media (prefers-reduced-motion: reduce) {
+  #antistress .as-hero,
+  #antistress .as-blob {
+    animation: none;
+  }
+  #antistress .as-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+<div id="antistress">
+
+  <!-- ===== 1. Шапка ===== -->
+  <header class="as-hero">
+    <div class="as-blob as-blob-one"></div>
+    <div class="as-blob as-blob-two"></div>
+    <div class="as-blob as-blob-three"></div>
+    <div class="as-hero-content">
+      <span class="as-hero-badge">🌿 Антистресс-станция</span>
+      <h1>Устал? Выдохни.<br>Ты справишься.</h1>
+      <p class="as-hero-text">Пара минут, чтобы отвлечься от сессии, посмеяться и спокойно подышать.</p>
+      <button class="as-button" id="as-start-button">Начать разгрузку</button>
+      <p class="as-hero-quote" id="as-hero-quote"></p>
+    </div>
+  </header>
+
+  <!-- ===== 2. Кнопки антистресса ===== -->
+  <section class="as-section" id="as-toys-section">
+    <div class="as-container">
+      <h2 class="as-section-title as-reveal">Кнопки антистресса</h2>
+      <p class="as-section-subtitle as-reveal">Жми, лопай, отпускай напряжение</p>
+      <div class="as-toys">
+
+        <div class="as-card as-reveal">
+          <h3 class="as-toy-title">Пузырчатая плёнка</h3>
+          <p class="as-toy-hint">Лопни все пузырики. Говорят, помогает.</p>
+          <div class="as-bubbles" id="as-bubbles"></div>
+          <div class="as-bubbles-footer">
+            <span class="as-bubbles-counter" id="as-bubbles-counter"></span>
+            <button class="as-button as-button-small" id="as-bubbles-reset">Новая плёнка</button>
+          </div>
+        </div>
+
+        <div class="as-card as-panic-card as-reveal">
+          <h3 class="as-toy-title">Кнопка «Паника»</h3>
+          <p class="as-toy-hint">Нажми, если всё навалилось.</p>
+          <button class="as-panic-button" id="as-panic-button">ПАНИКА</button>
+          <div class="as-panic-answer" id="as-panic-answer">Здесь появится то, что тебе сейчас нужно услышать</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. Смешные цитаты преподавателей ===== -->
+  <section class="as-section as-quotes">
+    <div class="as-container">
+      <h2 class="as-section-title as-reveal">Смешные цитаты преподавателей</h2>
+      <p class="as-section-subtitle as-reveal">Ты не один такой. Честно.</p>
+      <div class="as-card as-quote-card as-reveal">
+        <span class="as-quote-mark">“</span>
+        <div class="as-quote-body" id="as-quote-body">
+          <p class="as-quote-text" id="as-quote-text"></p>
+          <p class="as-quote-author" id="as-quote-author"></p>
+        </div>
+        <button class="as-button" id="as-quote-button">Показать ещё</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Дыхательная практика ===== -->
+  <section class="as-section as-breath">
+    <div class="as-container">
+      <h2 class="as-section-title as-reveal">Дыхательная практика</h2>
+      <p class="as-section-subtitle as-reveal">Просто смотри на круг одну минуту. Вдох — пока растёт, выдох — пока уменьшается.</p>
+      <div class="as-breath-stage as-reveal">
+        <div class="as-breath-ring"></div>
+        <div class="as-breath-circle" id="as-breath-circle"></div>
+        <div class="as-breath-label">
+          <span id="as-breath-text">Готов?</span>
+          <span class="as-breath-count" id="as-breath-count"></span>
+        </div>
+      </div>
+      <button class="as-button" id="as-breath-button">Начать дышать</button>
+    </div>
+  </section>
+
+  <!-- ===== 5. Помощь рядом ===== -->
+  <section class="as-section">
+    <div class="as-container">
+      <div class="as-card as-help-card as-reveal">
+        <h2>💙 Помощь рядом</h2>
+        <p class="as-help-intro">Если тревога не проходит, а на душе совсем тяжело — это нормально попросить о помощи. Звонки бесплатные и анонимные.</p>
+        <ul class="as-help-list">
+          <li class="as-help-item">
+            <div>
+              <div class="as-help-name">Экстренная психологическая помощь МЧС России</div>
+              <div class="as-help-note">Круглосуточно, анонимно. Есть онлайн-вопрос психологу на сайте <a href="https://psi.mchs.gov.ru" target="_blank" rel="noopener">psi.mchs.gov.ru</a></div>
+            </div>
+            <a class="as-help-phone" href="tel:+74959895050">+7 495 989-50-50</a>
+          </li>
+          <li class="as-help-item">
+            <div>
+              <div class="as-help-name">Телефон доверия для детей, подростков и молодёжи</div>
+              <div class="as-help-note">Круглосуточно, бесплатно с любого телефона</div>
+            </div>
+            <a class="as-help-phone" href="tel:88002000122">8 800 2000-122</a>
+          </li>
+          <li class="as-help-item">
+            <div>
+              <div class="as-help-name">Если есть угроза жизни</div>
+              <div class="as-help-note">Единый номер экстренных служб</div>
+            </div>
+            <a class="as-help-phone" href="tel:112">112</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Подвал ===== -->
+  <footer class="as-footer">
+    <button class="as-button" id="as-share-button">Поделиться с другом</button>
+    <p class="as-footer-note">Сделано с заботой о студентах 💚<br>Не является медицинской помощью.</p>
+  </footer>
+
+  <div class="as-toast" id="as-toast">Ссылка скопирована</div>
+</div>
+
+<script>
+(function () {
+  /* ===== Тексты. Добавляйте и меняйте фразы прямо в этих списках ===== */
+
+  var heroQuotes = [
+    "Сессия сдастся первой.",
+    "Оценка — это не диагноз.",
+    "Ты больше, чем твоя зачётка.",
+    "Даже Эйнштейн что-то пересдавал. Наверное."
+  ];
+
+  var panicPhrases = [
+    "Ты не робот. Отдохни 10 минут — мир не рухнет.",
+    "Дыши: вдох на 4 счёта, выдох на 4 счёта. Ещё раз.",
+    "Ты уже сдавал сложное раньше. И это сдашь.",
+    "Выпей воды. Серьёзно, прямо сейчас.",
+    "Один билет за раз. Не все сорок сразу.",
+    "Дедлайн — это просто дата, а не приговор.",
+    "Ты молодец уже потому, что стараешься.",
+    "Встань, потянись, посмотри в окно. Я подожду.",
+    "Через год ты будешь вспоминать это со смехом.",
+    "Тройка — тоже оценка. А ты — всё ещё классный."
+  ];
+
+  var teacherQuotes = [
+    { text: "Ваша курсовая очень интересная. Я ничего не понял, но очень интересная.", author: "преподаватель философии" },
+    { text: "На экзамене главное — не знания, а уверенность, что они у вас есть.", author: "преподаватель матанализа" },
+    { text: "Кто списывает — поднимите руку. Так, а остальные почему не пишут?", author: "преподаватель на контрольной" },
+    { text: "Эту формулу не надо запоминать. Её надо просто знать.", author: "преподаватель физики" },
+    { text: "Не волнуйтесь, на экзамене будет только то, что мы проходили. И немного того, что не проходили.", author: "преподаватель истории" },
+    { text: "Если вы ничего не поняли — значит, я объяснил правильно, это сложная тема.", author: "преподаватель программирования" },
+    { text: "Звонок для преподавателя, а для вас — ещё полпары.", author: "преподаватель экономики" },
+    { text: "Ставлю «удовлетворительно». Меня это не удовлетворяет, но ставлю.", author: "преподаватель на зачёте" },
+    { text: "Телефоны убрали! Тот, у кого лекция на телефоне, может оставить.", author: "преподаватель английского" },
+    { text: "Я вас не отчисляю. Я просто предлагаю вам подумать о другой профессии.", author: "преподаватель с добрыми глазами" }
+  ];
+
+  var BUBBLE_COUNT = 30;
+  var BREATH_PHASE_SECONDS = 4;
+  var BREATH_TOTAL_CYCLES = 8;
+
+  /* Возвращает случайный элемент списка, не повторяя предыдущий */
+  function pickRandom(list, previousIndex) {
+    var index = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && index === previousIndex) {
+      index = (index + 1) % list.length;
+    }
+    return index;
+  }
+
+  /* Плавная смена текста: прячем, меняем, показываем */
+  function changeWithFade(element, applyChange) {
+    element.classList.add("as-changing");
+    setTimeout(function () {
+      applyChange();
+      element.classList.remove("as-changing");
+    }, 300);
+  }
+
+  /* ===== 1. Шапка ===== */
+  document.getElementById("as-hero-quote").textContent = heroQuotes[pickRandom(heroQuotes, -1)];
+  document.getElementById("as-start-button").addEventListener("click", function () {
+    document.getElementById("as-toys-section").scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* Появление блоков при прокрутке */
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("as-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll("#antistress .as-reveal").forEach(function (element) {
+    revealObserver.observe(element);
+  });
+
+  /* ===== 2а. Пузырчатая плёнка ===== */
+  var bubblesContainer = document.getElementById("as-bubbles");
+  var bubblesCounter = document.getElementById("as-bubbles-counter");
+  var poppedCount = 0;
+  var audioContext = null;
+
+  /* Короткий звук «пум» без внешних файлов */
+  function playPopSound() {
+    try {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      var oscillator = audioContext.createOscillator();
+      var gain = audioContext.createGain();
+      var now = audioContext.currentTime;
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(520 + Math.random() * 200, now);
+      oscillator.frequency.exponentialRampToValueAtTime(90, now + 0.08);
+      gain.gain.setValueAtTime(0.25, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.11);
+    } catch (error) {
+      audioContext = null;
+    }
+  }
+
+  function updateBubblesCounter() {
+    if (poppedCount === BUBBLE_COUNT) {
+      bubblesCounter.textContent = "Все лопнуты! Стресс минус 30 🎉";
+    } else {
+      bubblesCounter.textContent = "Лопнуто: " + poppedCount + " из " + BUBBLE_COUNT;
+    }
+  }
+
+  function createBubbles() {
+    bubblesContainer.innerHTML = "";
+    poppedCount = 0;
+    for (var i = 0; i < BUBBLE_COUNT; i++) {
+      var bubble = document.createElement("button");
+      bubble.className = "as-bubble";
+      bubble.setAttribute("aria-label", "Пузырик");
+      bubble.addEventListener("click", function (event) {
+        event.currentTarget.classList.add("as-popped");
+        poppedCount++;
+        playPopSound();
+        updateBubblesCounter();
+      });
+      bubblesContainer.appendChild(bubble);
+    }
+    updateBubblesCounter();
+  }
+
+  createBubbles();
+  document.getElementById("as-bubbles-reset").addEventListener("click", createBubbles);
+
+  /* ===== 2б. Кнопка «Паника» ===== */
+  var panicButton = document.getElementById("as-panic-button");
+  var panicAnswer = document.getElementById("as-panic-answer");
+  var lastPanicIndex = -1;
+
+  panicButton.addEventListener("click", function () {
+    lastPanicIndex = pickRandom(panicPhrases, lastPanicIndex);
+    changeWithFade(panicAnswer, function () {
+      panicAnswer.textContent = panicPhrases[lastPanicIndex];
+    });
+    panicButton.classList.remove("as-wobble");
+    void panicButton.offsetWidth;
+    panicButton.classList.add("as-wobble");
+  });
+
+  /* ===== 3. Цитаты преподавателей ===== */
+  var quoteBody = document.getElementById("as-quote-body");
+  var quoteText = document.getElementById("as-quote-text");
+  var quoteAuthor = document.getElementById("as-quote-author");
+  var lastQuoteIndex = -1;
+
+  function showQuote() {
+    lastQuoteIndex = pickRandom(teacherQuotes, lastQuoteIndex);
+    quoteText.textContent = teacherQuotes[lastQuoteIndex].text;
+    quoteAuthor.textContent = "— " + teacherQuotes[lastQuoteIndex].author;
+  }
+
+  showQuote();
+  document.getElementById("as-quote-button").addEventListener("click", function () {
+    changeWithFade(quoteBody, showQuote);
+  });
+
+  /* ===== 4. Дыхательная практика ===== */
+  var breathCircle = document.getElementById("as-breath-circle");
+  var breathText = document.getElementById("as-breath-text");
+  var breathCount = document.getElementById("as-breath-count");
+  var breathButton = document.getElementById("as-breath-button");
+  var breathTimer = null;
+
+  function stopBreathing(finalText) {
+    clearInterval(breathTimer);
+    breathTimer = null;
+    breathCircle.classList.remove("as-inhale");
+    breathText.textContent = finalText;
+    breathCount.textContent = "";
+    breathButton.textContent = "Начать дышать";
+  }
+
+  function startBreathing() {
+    var secondsLeft = BREATH_PHASE_SECONDS;
+    var phasesDone = 0;
+    var isInhale = true;
+
+    function showPhase() {
+      breathCircle.classList.toggle("as-inhale", isInhale);
+      breathText.textContent = isInhale ? "Вдох..." : "Выдох...";
+      breathCount.textContent = secondsLeft;
+    }
+
+    showPhase();
+    breathButton.textContent = "Остановить";
+    breathTimer = setInterval(function () {
+      secondsLeft--;
+      if (secondsLeft > 0) {
+        breathCount.textContent = secondsLeft;
+        return;
+      }
+      phasesDone++;
+      if (phasesDone === BREATH_TOTAL_CYCLES * 2) {
+        stopBreathing("Ты молодец 💚");
+        return;
+      }
+      isInhale = !isInhale;
+      secondsLeft = BREATH_PHASE_SECONDS;
+      showPhase();
+    }, 1000);
+  }
+
+  breathButton.addEventListener("click", function () {
+    if (breathTimer) {
+      stopBreathing("Готов?");
+    } else {
+      startBreathing();
+    }
+  });
+
+  /* ===== 6. Поделиться ===== */
+  var toast = document.getElementById("as-toast");
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("as-visible");
+    setTimeout(function () {
+      toast.classList.remove("as-visible");
+    }, 2200);
+  }
+
+  document.getElementById("as-share-button").addEventListener("click", function () {
+    var shareData = {
+      title: "Антистресс-станция",
+      text: "Устал от сессии? Загляни сюда — тут можно выдохнуть.",
+      url: document.URL
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function () {});
+      return;
+    }
+    if (!navigator.clipboard) {
+      showToast("Скопируй ссылку из адресной строки");
+      return;
+    }
+    navigator.clipboard.writeText(shareData.url).then(function () {
+      showToast("Ссылка скопирована — отправь другу");
+    }, function () {
+      showToast("Скопируй ссылку из адресной строки");
+    });
+  });
+})();
+</script>
+
+<!-- TILDA-BLOCK-END -->
+</body>
+</html>
